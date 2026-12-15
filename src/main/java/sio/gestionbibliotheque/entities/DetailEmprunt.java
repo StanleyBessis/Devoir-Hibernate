@@ -1,0 +1,45 @@
+package sio.gestionbibliotheque.entities;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "detailEmprunt")
+public class DetailEmprunt {
+    @EmbeddedId
+    private DetailEmpruntId id;
+
+    @MapsId("numEmprunt")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "numEmprunt", nullable = false)
+    private Emprunt unEmprunt;
+
+    @MapsId("numLivre")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "numLivre", nullable = false)
+    private Livre unLivre;
+
+    public DetailEmpruntId getId() {
+        return id;
+    }
+
+    public void setId(DetailEmpruntId id) {
+        this.id = id;
+    }
+
+    public Emprunt getUnEmprunt() {
+        return unEmprunt;
+    }
+
+    public void setUnEmprunt(Emprunt unEmprunt) {
+        this.unEmprunt = unEmprunt;
+    }
+
+    public Livre getUnLivre() {
+        return unLivre;
+    }
+
+    public void setUnLivre(Livre unLivre) {
+        this.unLivre = unLivre;
+    }
+
+}
